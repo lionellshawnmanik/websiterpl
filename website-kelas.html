@@ -214,6 +214,34 @@ app.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(!d.k||t.type=='
 app.addEventListener('change',async e=>{const t=e.target;if(t.id=='imp'&&t.files[0]){try{const j=JSON.parse(await t.files[0].text());if(j.D){D={...DEF,...j.D,cfg:{...DEF.cfg,...(j.D.cfg||{})}};K=j.K||[];save();admin();alert('Berhasil diimpor.')}}catch{alert('File cadangan tidak valid.')}return}
 if(t.type=='file'&&t.dataset.k&&authed()&&t.files[0]){setv(t.dataset.c,t.dataset.i,t.dataset.k,await shrink(t.files[0]));admin()}});
 route();
+  const BIN_ID = ''6b1d5d349ae09061bba9f5a6;
+const MASTER_KEY = ''$2a$10$aoWLz.2WnJ3wsdaNJ13SiuY5W8r0M4TGyQOV.VerWrRuYiBXqVREG;
+const URL_API = `https://jsonbin.io{BIN_ID}/latest`;
+
+async function muatDataDariInternet() {
+  // ❌ HAPUS BARIS LAMA SEPERTI INI:
+  // const judulTersimpan = localStorage.getItem('judul_kelas');
+  // document.getElementById('tampilan-judul').innerText = judulTersimpan;
+
+  // ✅ GANTI DENGAN KODE JSONBIN INI:
+  const respon = await fetch(URL_API, {
+    method: 'GET',
+    headers: {
+      'X-Master-Key': MASTER_KEY
+    }
+  });
+
+  const hasil = await respon.json();
+  const dataKelas = hasil.record;
+
+  // Masukkan data dari internet ke elemen HTML milikmu (pertahankan ID elemen aslimu)
+  document.getElementById('tampilan-judul').innerText = dataKelas.judul;
+  document.getElementById('tampilan-jadwal').innerText = dataKelas.jadwal;
+}
+
+// Jalankan otomatis saat halaman dibuka
+muatDataDariInternet();
+
 </script>
 </body>
 </html>
